@@ -15,6 +15,7 @@ public class Operator {
     private ArrayList<Packet> pastMessages;
 
     public void run() {
+        pastMessages = allPastMessages();
         SwingUtilities.invokeLater(() -> {
             GUIWindow gw = new GUIWindow(this);
             gw.setVisible(true);
@@ -51,12 +52,12 @@ public class Operator {
         return pastMessages;
     }
 
-    private void printGroupChat() {
-        IO.println("===== THE GROUP CHAT =====\n");
-        for (Packet message : pastMessages) {
-            IO.println(message.formattedMessage() + "\n");
+    public String formattedHistory() {
+        String output = "";
+        for (Packet p : pastMessages) {
+            output += p.formattedMessage() + "\n\n";
         }
-        IO.println("============================");
+        return output;
     }
 
     public void setUsername(String username) {

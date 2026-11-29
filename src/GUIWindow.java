@@ -7,12 +7,13 @@ public class GUIWindow extends JFrame{
     private JPanel container = new JPanel(cards);
 
     //Windows
+    private LoginPanel loginPanel = new LoginPanel(this);
     private ChatPanel chatPanel = new ChatPanel(this);
 
     public GUIWindow(Operator operator) {
         this.operator = operator;
 
-        container.add(new LoginPanel(this), "login");
+        container.add(loginPanel, "login");
         container.add(chatPanel, "chat");
 
         add(container);
@@ -23,7 +24,12 @@ public class GUIWindow extends JFrame{
 
     public void showPage(String name) {
         cards.show(container, name);
-        chatPanel.refresh();
+
+        switch (name) {
+            case ("chat"):
+                chatPanel.refresh();
+                break;
+        }
     }
 
     public Operator getOperator() {
