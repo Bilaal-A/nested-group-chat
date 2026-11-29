@@ -22,7 +22,7 @@ public class Operator {
         });
     }
 
-    private void writeAMessage(String sender, String message) {
+    public void writeAMessage(String sender, String message) {
         Packet packet = new Packet(sender, message);
         try (FileWriter writer = new FileWriter(FILENAME, true)) {
             writer.write(gson.toJson(packet) + "\n");

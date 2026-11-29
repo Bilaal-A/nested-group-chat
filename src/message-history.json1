@@ -2,15 +2,5 @@
 {"sender":"John Doe","message":"Looks cool"}
 {"sender":"Jane Doe","message":"What's special about it?"}
 {"sender":"Bilaal Ashraf","message":"I'm working on implementing a sort of nested group chat system to it."}
-{"sender":"Bilaal Ashraf","message":"Hi everyone! I made this new group chat system. What do you think?"}
-{"sender":"John Doe","message":"Looks cool"}
-{"sender":"Jane Doe","message":"What's special about it?"}
-{"sender":"Bilaal Ashraf","message":"I'm working on implementing a sort of nested group chat system to it."}
-{"sender":"Bilaal Ashraf","message":"Hi everyone! I made this new group chat system. What do you think?"}
-{"sender":"John Doe","message":"Looks cool"}
-{"sender":"Jane Doe","message":"What's special about it?"}
-{"sender":"Bilaal Ashraf","message":"I'm working on implementing a sort of nested group chat system to it."}
-{"sender":"Bilaal Ashraf","message":"Hi everyone! I made this new group chat system. What do you think?"}
-{"sender":"John Doe","message":"Looks cool"}
-{"sender":"Jane Doe","message":"What's special about it?"}
-{"sender":"Bilaal Ashraf","message":"I'm working on implementing a sort of nested group chat system to it."}
+{"sender":"George","message":"I can now write my own messages in the group chat!"}
+{"sender":"Greg","message":"Yay"}
