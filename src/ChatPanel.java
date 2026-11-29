@@ -21,6 +21,12 @@ public class ChatPanel extends JPanel {
         miniPanel.add(messageField);
         miniPanel.add(sendButton);
 
+        JButton threadsButton = new JButton("View Threads");
+
+        threadsButton.addActionListener(e -> {
+            window.showPage("threads");
+        });
+
         sendButton.addActionListener(e -> {
             window.getOperator().writeAMessage(
                     window.getOperator().getUsername(),
@@ -31,6 +37,7 @@ public class ChatPanel extends JPanel {
 
         add(new JScrollPane(messages), BorderLayout.CENTER);
         add(miniPanel, BorderLayout.SOUTH);
+        add(threadsButton, BorderLayout.NORTH);
     }
 
     public void refresh() {
