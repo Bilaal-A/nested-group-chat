@@ -1,5 +1,6 @@
 import com.google.gson.Gson;
 
+import javax.swing.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -14,23 +15,10 @@ public class Operator {
     private ArrayList<Packet> pastMessages;
 
     public void run() {
-        login();
-
-        //Load All Past Messages:
-        pastMessages = allPastMessages();
-        printGroupChat();
-
-        //User will be able to send messages and see them appear in the feed.
-        while (true) {
-            String userMessage = IO.readln(">");
-            writeAMessage(username, userMessage);
-            printGroupChat();
-        }
-
-    }
-
-    private void login() {
-        username = IO.readln("Enter your username:\n");
+        SwingUtilities.invokeLater(() -> {
+            GUIWindow gw = new GUIWindow(this);
+            gw.setVisible(true);
+        });
     }
 
     private void writeAMessage(String sender, String message) {
@@ -71,5 +59,11 @@ public class Operator {
         IO.println("============================");
     }
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
+    public String getUsername() {
+        return username;
+    }
 }
