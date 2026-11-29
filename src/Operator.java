@@ -1,28 +1,52 @@
+import com.google.gson.Gson;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.Buffer;
 import java.util.ArrayList;
 
 public class Operator {
-    private final String FILENAME = "src/history.txt";
-    private ArrayList<Packet> packets;
+    private final Gson gson = new Gson();
+    private static final String FILENAME = "src/message-history.json1";
+
     private String username;
 
     public Operator() {
-        packets = new ArrayList<>();
+
     }
 
     public void run() {
-        writeAMessage("Bilaal", "Hello");
-        writeAMessage("John", "Hi Bilaal");
+        writeAMessage("Charlie Chaplin", "this is the second message");
 
-        for (Packet p : packets) {
-            IO.println(p.formattedMessage());
-            IO.println();
+        ArrayList<Packet> pastMessages = allPastMessages();
+        for (Packet p : pastMessages) {
+            IO.println(p.formattedMessage() + "\n");
         }
     }
 
-    private Packet writeAMessage(String sender, String message) {
+    public void writeAMessage(String sender, String message) {
         Packet packet = new Packet(sender, message);
-        packets.add(packet);
-        return packet;
+        try (FileWriter writer = new FileWriter(FILENAME, true)) {
+            writer.write(gson.toJson(packet) + "\n");
+        } catch (IOException e) {
+            IO.println("Something went wrong.\n" + e);
+        }
+    }
+
+    public ArrayList<Packet> allPastMessages() {
+        ArrayList<Packet> pastMessages = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILENAME))) {
+            String line = reader.readLine();
+            while (line != null) {
+                pastMessages.add(gson.fromJson(line, Packet.class));
+                line = reader.readLine();
+            }
+        } catch (IOException e) {
+            IO.println("Something went wrong: " + e);
+        }
+        return pastMessages;
     }
 
 
