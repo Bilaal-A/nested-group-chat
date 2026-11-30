@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 
 public class ThreadPanel extends JPanel {
@@ -71,19 +72,42 @@ public class ThreadPanel extends JPanel {
         });
 
         newThreadButton.addActionListener(e -> {
-            threads.add(new ChatThread(window.getOperator().getUsername(),
-                    replyField.getText().strip(), "src/thread" + (threads.size()+1) + "-history.json1"));
-            refresh();
-        });
-
-        sendReply.addActionListener(e -> {
-            if (currentThread != -1) {
-                threads.get(currentThread).writeAReply(window.getOperator().getUsername(), replyField.getText());
+            String text = replyField.getText().strip();
+            if (!text.isEmpty()) {
+                threads.add(new ChatThread(window.getOperator().getUsername(),
+                        text, threadFile(threads.size() + 1)));
+                currentThread = threads.size() - 1;
                 refresh();
             }
         });
 
+        sendReply.addActionListener(e -> {
+            String text = replyField.getText().strip();
+            if (currentThread != -1 && !text.isEmpty()) {
+                threads.get(currentThread).writeAReply(window.getOperator().getUsername(), text);
+                refresh();
+            }
+        });
+
+        loadThreads();
         refresh();
+    }
+
+    private String threadFile(int number) {
+        return "thread" + number + ".json1";
+    }
+
+    private void loadThreads() {
+        int number = 1;
+        while (new File(threadFile(number)).exists()) {
+            threads.add(new ChatThread(threadFile(number)));
+            number++;
+        }
+        if (threads.isEmpty()) {
+            currentThread = -1;
+        } else {
+            currentThread = 0;
+        }
     }
 
     public void refresh() {

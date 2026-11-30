@@ -20,7 +20,7 @@ public class GUIWindow extends JFrame{
 
         add(container);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(360, 640);
+        setSize(450, 800);
         showPage("login");
     }
 
