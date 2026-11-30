@@ -25,10 +25,31 @@ Once the MVP is complete, I plan to create a network as well as login system. Th
 - **Languages:** Java
 - **Libraries:**
 	- Swing
-	- JSON
+	- JSON (used Gson)
 	- JUnit
 - **External Tool:** GitHub
 
 ## Setup
 
-More on this when the project is further updated.
+Requirements:
+- JDK 27
+- IntelliJ IDEA
+
+1. Clone the repo
+2. Download gson-2.14.0.jar from https://mvnrepository.com/artifact/com.google.code.gson/gson/2.14.0 and put it in a 'lib' folder in the project root.
+3. In IntelliJ, select the jar and add it to the module.
+4. Mark the 'src' as Sources Root
+5. Run 'Main'
+
+## Roadmap
+
+**Completed:**
+- Local group chat with JSON storage
+- Threads with replies
+- Username/password login
+
+**Next Steps**:
+- Network (multiple users)
+- Images, audio, and video messages
+- Threads inside threads
+- Improved password system

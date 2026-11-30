@@ -8,7 +8,7 @@ when you go between the main chat, login panel, and the threads.
 
 public class GUIWindow extends JFrame{
     private Operator operator;
-    private final CardLayout cards = new CardLayout();
+    private final CardLayout cards = new CardLayout();   //This CardLayout is meant to display only 1 panel at a time, instead of layouts like BorderLayout which display multiple things at once
     private JPanel container = new JPanel(cards);
 
     //The different "pages" of the program. They are just panels that appear and disappear based on which one is needed.
@@ -29,7 +29,7 @@ public class GUIWindow extends JFrame{
         showPage("login");
     }
 
-    //This method switches which page/window is being shown. It's essential for that "different pages" feel.
+    //This method switches which page/window is being shown. It's essential for that "different pages" feel. This would be easier than calling setVisible on every panel all the time.
     public void showPage(String name) {
         cards.show(container, name);
 
