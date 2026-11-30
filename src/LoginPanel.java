@@ -5,7 +5,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 /*
@@ -51,7 +50,7 @@ public class LoginPanel extends JPanel {
                 line = reader.readLine();
             }
         } catch (IOException e) {
-            IO.println("Something went wrong with reading accounts.\n" + e);
+
         }
     }
 
@@ -62,7 +61,7 @@ public class LoginPanel extends JPanel {
             writer.write(gson.toJson(packet) + "\n");
             loginKeys.put(username.strip(), password.strip());
         } catch (IOException e) {
-            IO.println("Something went wrong writing new login keys.\n" + e);
+
         }
     }
 

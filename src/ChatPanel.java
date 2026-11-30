@@ -34,11 +34,14 @@ public class ChatPanel extends JPanel {
 
         //When the send button is clicked, it sends the message to the JSON, then refreshes the page so that the message is now displayed
         sendButton.addActionListener(e -> {
-            window.getOperator().writeAMessage(
-                    window.getOperator().getUsername(),
-                    messageField.getText().strip()
-            );
-            refresh();
+            String text = messageField.getText();
+            if (!text.isEmpty()) {
+                window.getOperator().writeAMessage(
+                        window.getOperator().getUsername(),
+                        messageField.getText().strip()
+                );
+                refresh();
+            }
         });
 
         add(new JScrollPane(messages), BorderLayout.CENTER);

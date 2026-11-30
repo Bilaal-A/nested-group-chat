@@ -1,10 +1,6 @@
 import com.google.gson.Gson;
-
 import javax.swing.*;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 
 /*
@@ -14,13 +10,13 @@ This class sort of runs the entire program, and provides the logic for the basic
 public class Operator {
     private final Gson gson = new Gson();
     private static final String FILENAME = "src/data/message-history.json1";
-    private static ArrayList<ChatThread> chatThreads;
 
     private String username;
     private ArrayList<Packet> pastMessages;
 
     //This is the method that starts everything. It starts up the GUI.
     public void run() {
+        new File("src/data").mkdirs();
         pastMessages = allPastMessages();
         SwingUtilities.invokeLater(() -> {
             GUIWindow gw = new GUIWindow(this);
@@ -35,7 +31,7 @@ public class Operator {
             writer.write(gson.toJson(packet) + "\n");
             addPacketToPastMessages(packet);
         } catch (IOException e) {
-            IO.println("Something went wrong with writing a message.\n" + e);
+
         }
     }
 
@@ -56,7 +52,7 @@ public class Operator {
                 line = reader.readLine();
             }
         } catch (IOException e) {
-            IO.println("Something went wrong with reading past messages.\n" + e);
+
         }
         return pastMessages;
     }
