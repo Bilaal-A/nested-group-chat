@@ -94,7 +94,7 @@ public class ThreadPanel extends JPanel {
     }
 
     private String threadFile(int number) {
-        return "thread" + number + ".json1";
+        return "src/data/thread" + number + ".json1";
     }
 
     private void loadThreads() {

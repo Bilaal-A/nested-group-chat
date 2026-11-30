@@ -1,19 +1,77 @@
+import com.google.gson.Gson;
+
 import javax.swing.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class LoginPanel extends JPanel {
+    private final Gson gson = new Gson();
+    HashMap<String, String> loginKeys = new HashMap<>();
 
     public LoginPanel(GUIWindow window) {
-        JLabel instructions = new JLabel("Enter username:");
+        loadLoginKeys();
+        JLabel nameLabel = new JLabel("Enter username:");
         JTextField nameField = new JTextField(10);
+        JLabel passwordLabel = new JLabel("Enter/set password:");
+        JTextField passwordField = new JTextField(10);
         JButton loginButton = new JButton("Login");
 
         loginButton.addActionListener(e -> {
-            window.getOperator().setUsername(nameField.getText().strip());
-            window.showPage("chat");
+            if (clearToProceed(nameField.getText().strip(), passwordField.getText().strip())) {
+                window.getOperator().setUsername(nameField.getText().strip());
+                window.showPage("chat");
+            } else {
+                passwordLabel.setText("Password is incorrect");
+            }
+
         });
 
-        add(instructions);
+        add(nameLabel);
         add(nameField);
+        add(passwordLabel);
+        add(passwordField);
         add(loginButton);
     }
+
+    private void loadLoginKeys() {
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/data/login-keys.json1"))) {
+            String line = reader.readLine();
+            while (line != null) {
+                Packet p = gson.fromJson(line, Packet.class);
+                loginKeys.put(p.getSender().strip(), p.getMessage().strip());
+                line = reader.readLine();
+            }
+        } catch (IOException e) {
+            IO.println("Something went wrong with reading accounts.\n" + e);
+        }
+    }
+
+    public void writeNewLoginKey(String username, String password) {
+        Packet packet = new Packet(username, password);
+        try (FileWriter writer = new FileWriter("src/data/login-keys.json1", true)) {
+            writer.write(gson.toJson(packet) + "\n");
+            loginKeys.put(username.strip(), password.strip());
+        } catch (IOException e) {
+            IO.println("Something went wrong writing new login keys.\n" + e);
+        }
+    }
+
+    public boolean clearToProceed(String username, String password) {
+        if (username.isEmpty() || password.isEmpty()) {
+            return false;
+        }
+        if (!loginKeys.containsKey(username)) {
+            writeNewLoginKey(username, password);
+            return true;
+        } else if (loginKeys.get(username).equals(password)) {
+            return true;
+        }
+        return false;
+    }
+
+
 }

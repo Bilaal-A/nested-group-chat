@@ -21,4 +21,6 @@ public class Packet {
         output += message;
         return output;
     }
+
+
 }
