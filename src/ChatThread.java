@@ -3,6 +3,10 @@ import com.google.gson.Gson;
 import java.io.*;
 import java.util.ArrayList;
 
+/*
+This class is for the Thread system, recording all the important information about each thread.
+ */
+
 public class ChatThread {
     private final String FILENAME;
     private ArrayList<Packet> pastMessages;
@@ -31,6 +35,7 @@ public class ChatThread {
         fillPastReplies();
     }
 
+    //This method writes a new reply for the thread, storing it in the corresponding JSON.
     public void writeAReply(String sender, String message) {
         Packet packet = new Packet(sender, message);
         try (FileWriter writer = new FileWriter(FILENAME, true)) {
@@ -41,6 +46,7 @@ public class ChatThread {
         }
     }
 
+    //This method fills the pastMessages arraylist with all the previous replies.
     public void fillPastReplies() {
         ArrayList<Packet> pastMessages = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(FILENAME))) {

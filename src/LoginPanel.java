@@ -8,6 +8,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/*
+This class serves as the JPanel for the login page.
+ */
+
 public class LoginPanel extends JPanel {
     private final Gson gson = new Gson();
     HashMap<String, String> loginKeys = new HashMap<>();
@@ -37,6 +41,7 @@ public class LoginPanel extends JPanel {
         add(loginButton);
     }
 
+    //This method reads the JSON file that stores the login information. It saves the info as a hashmap.
     private void loadLoginKeys() {
         try (BufferedReader reader = new BufferedReader(new FileReader("src/data/login-keys.json1"))) {
             String line = reader.readLine();
@@ -50,6 +55,7 @@ public class LoginPanel extends JPanel {
         }
     }
 
+    //This method pairs a new username and password, saving it to the JSON.
     public void writeNewLoginKey(String username, String password) {
         Packet packet = new Packet(username, password);
         try (FileWriter writer = new FileWriter("src/data/login-keys.json1", true)) {
@@ -60,6 +66,11 @@ public class LoginPanel extends JPanel {
         }
     }
 
+    /*
+    This method determines if the login information the user has provided is good.
+    If the username was not yet recorded, it records it and pairs it with the provided password.
+    If the username does exist, it checks if the paired password is the same as the password provided by the user.
+     */
     public boolean clearToProceed(String username, String password) {
         if (username.isEmpty() || password.isEmpty()) {
             return false;

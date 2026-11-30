@@ -7,6 +7,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/*
+This class sort of runs the entire program, and provides the logic for the basic messaging system.
+ */
+
 public class Operator {
     private final Gson gson = new Gson();
     private static final String FILENAME = "src/data/message-history.json1";
@@ -15,6 +19,7 @@ public class Operator {
     private String username;
     private ArrayList<Packet> pastMessages;
 
+    //This is the method that starts everything. It starts up the GUI.
     public void run() {
         pastMessages = allPastMessages();
         SwingUtilities.invokeLater(() -> {
@@ -23,6 +28,7 @@ public class Operator {
         });
     }
 
+    //This method writes a message and saves it in the message-history JSON
     public void writeAMessage(String sender, String message) {
         Packet packet = new Packet(sender, message);
         try (FileWriter writer = new FileWriter(FILENAME, true)) {
@@ -33,12 +39,14 @@ public class Operator {
         }
     }
 
+    //This assists the method writeAMessage
     private void addPacketToPastMessages(Packet p) {
         if (pastMessages != null && p != null) {
             pastMessages.add(p);
         }
     }
 
+    //This method puts all the messages recorded in the JSON into an arraylist. The constructor assigns it to an instance variable
     private ArrayList<Packet> allPastMessages() {
         ArrayList<Packet> pastMessages = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(FILENAME))) {
@@ -53,6 +61,7 @@ public class Operator {
         return pastMessages;
     }
 
+    //This formats the entire message history and will be used to put it in the Chat Panel GUI.
     public String formattedHistory() {
         String output = "";
         for (Packet p : pastMessages) {

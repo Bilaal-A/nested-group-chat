@@ -6,7 +6,7 @@ public class GUIWindow extends JFrame{
     private final CardLayout cards = new CardLayout();
     private JPanel container = new JPanel(cards);
 
-    //Windows
+    //The different "pages" of the program. They are just panels that appear and disappear based on which one is needed.
     private LoginPanel loginPanel = new LoginPanel(this);
     private ChatPanel chatPanel = new ChatPanel(this);
     private ThreadPanel threadPanel = new ThreadPanel(this);
@@ -24,6 +24,7 @@ public class GUIWindow extends JFrame{
         showPage("login");
     }
 
+    //This method switches which page/window is being shown.
     public void showPage(String name) {
         cards.show(container, name);
 
