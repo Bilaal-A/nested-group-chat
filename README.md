@@ -15,12 +15,14 @@ Threads will appear in a separate page from the main group chat. At the top will
 
 ### MVP Scope
 
-For the MVP, I will be creating a local group chat program with my nested threads idea added to it. Upon running the program, you will be able to login to a account to send messages through (for testing) and then view the entire group chat's history thanks to the JSON storage. You will be able to send messages, create threads, and reply in threads.
+For the MVP, I will be creating a local group chat program with my nested threads idea added to it. Upon running the program, you will be able to log into an account to send messages through (for testing) and then view the entire group chat's history thanks to the JSON storage. You will be able to send messages, create threads, and reply in threads.
+
+For the MVP, I created a local group chat program with my nested threads idea. Upon running the program, you can create/log into an account and can send messages to the group chat. You can also create and reply to threads. All of the messages sent will be saved thanks to JSON storage.
+Note that the password system was not part of the MVP but has been added anyway.
 
 ## Future Plans
 
-Once the MVP is complete, I plan to create a network This additions will further shape this project into a real group chat application. Afterwards, you can expect more features such as sending images, audio recordings, videos, threads inside threads, and more.
-Creating a login system was not in the MVP but it has been accomplished. 
+In the future, I plan to create a network system to make the program actually work as a group chat with different members using it simultaneously. More features such as sending images, audio recordings, videos, as well as threads inside threads and more will be added.
 
 ## Tech Stack
 
@@ -36,15 +38,18 @@ Requirements:
 - JDK 27
 - IntelliJ IDEA
 
-1. Clone the repo
-2. Download gson-2.14.0.jar from https://mvnrepository.com/artifact/com.google.code.gson/gson/2.14.0 and put it in a 'lib' folder in the project root.
-3. In IntelliJ, select the jar and add it to the module.
-4. In File > Project Structure > Project, set the SDK to JDK 27. If it isn't listed, open the SDK dropdown, choose Download JDK, select version 27, and click Download.
-5. Mark the 'src' as Sources Root
-6. Run 'Main'
+1. Copy the URL from GitHub
+2. Open IntelliJ IDEA and select Clone Repository
+3. Paste the URL into the URL slot and choose a directory to store it.
+4. With IntelliJ in focus, go to File > Project Structure > Libraries and click the + button.
+5. In the little New Project Library dropdown, choose From Maven...
+6. Paste "com.google.code.gson:gson:2.14.0" into the search bar. Tick the Download To checkbox and make sure the path is set to the lib folder inside the project.
+7. Click OK to download the gson, then click apply in the project structure window.
+8. Make sure that the src folder is marked as the Source Root.
+9. Run Main.java and try it out.
 
 ### Example Run
-1. Launch the program, enter the username "alex" and set a password like "password". This creates a new account.
+1. Launch the program, enter the username "Alex" and set a password like "password". This creates a new account.
 2. In the chat, type "Hello everyone" and click Send. Your message should appear in the feed.
 3. Click View Threads, type "I prefer DC to Marvel and here's why..." and click Create Thread.
 4. Type a reply and click Reply. It will appear under the post.
