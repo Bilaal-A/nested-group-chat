@@ -60,4 +60,4 @@ Requirements:
 - [ ] Improved password system (hashed)
 
 ## Demo
-Soon to be added
+https://youtu.be/C4UwH3yZTSA
