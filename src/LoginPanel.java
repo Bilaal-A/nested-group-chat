@@ -8,7 +8,9 @@ import java.io.IOException;
 import java.util.HashMap;
 
 /*
-This class serves as the JPanel for the login page.
+This class serves as the JPanel for the login page. It really just asks for the user's username and password before letting them
+access the real part of the program. The security here is mostly just for show of concept. The main focus of this project
+is supposed to be the threads so the security login stuff is very lax.
  */
 
 public class LoginPanel extends JPanel {
@@ -40,7 +42,8 @@ public class LoginPanel extends JPanel {
         add(loginButton);
     }
 
-    //This method reads the JSON file that stores the login information. It saves the info as a hashmap.
+    //This method reads the JSON file that stores the login information. It saves the info as a hashmap. I thought a hashmap
+    //would be the best way to save login credentials because it is essentially paring the two Strings together.
     private void loadLoginKeys() {
         try (BufferedReader reader = new BufferedReader(new FileReader("src/data/login-keys.json1"))) {
             String line = reader.readLine();
@@ -69,6 +72,7 @@ public class LoginPanel extends JPanel {
     This method determines if the login information the user has provided is good.
     If the username was not yet recorded, it records it and pairs it with the provided password.
     If the username does exist, it checks if the paired password is the same as the password provided by the user.
+    This is meant to be a very simple login system, since the main focus of the project is the thread feature, not the security.
      */
     public boolean clearToProceed(String username, String password) {
         if (username.isEmpty() || password.isEmpty()) {

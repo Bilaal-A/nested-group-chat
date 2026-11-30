@@ -2,7 +2,8 @@ import javax.swing.*;
 import java.awt.*;
 
 /*
-This class serves as a JPanel for the Chat window.
+This class serves as a JPanel for the Chat window. It is basically your standard iMessage setup with the message history in the center focus
+and the input field at the bottom.
  */
 
 public class ChatPanel extends JPanel {
@@ -32,7 +33,9 @@ public class ChatPanel extends JPanel {
             window.showPage("thread");
         });
 
-        //When the send button is clicked, it sends the message to the JSON, then refreshes the page so that the message is now displayed
+        //When the send button is clicked, it sends the message to the JSON, then refreshes the page so that the message is now displayed. I felt
+        //that having things directly written to the JSON and then used for display would be better than temporarily storing stuff with some datatype
+        //and then uploading everything to the JSON later.
         sendButton.addActionListener(e -> {
             String text = messageField.getText();
             if (!text.isEmpty()) {

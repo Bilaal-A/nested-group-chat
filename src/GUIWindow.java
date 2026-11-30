@@ -1,6 +1,11 @@
 import javax.swing.*;
 import java.awt.*;
 
+/*
+This class serves as a sort of controller-class for all the different JPanels. I did this to imitate going to different pages
+when you go between the main chat, login panel, and the threads.
+ */
+
 public class GUIWindow extends JFrame{
     private Operator operator;
     private final CardLayout cards = new CardLayout();
@@ -24,7 +29,7 @@ public class GUIWindow extends JFrame{
         showPage("login");
     }
 
-    //This method switches which page/window is being shown.
+    //This method switches which page/window is being shown. It's essential for that "different pages" feel.
     public void showPage(String name) {
         cards.show(container, name);
 

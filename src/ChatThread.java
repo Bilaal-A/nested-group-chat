@@ -5,6 +5,9 @@ import java.util.ArrayList;
 
 /*
 This class is for the Thread system, recording all the important information about each thread.
+Instead of providing links or saving a list of buttons for the threads, I decided to do this simpler "next thread, previous thread" button setup.
+My JSON system is only good for saving Strings whereas trying to save and reload buttons after each run of the program would be a lot more difficult,
+especially on swing. If I were to really use links or saved buttons, I would probably use HTML instead.
  */
 
 public class ChatThread {
