@@ -10,6 +10,7 @@ import java.util.ArrayList;
 public class Operator {
     private final Gson gson = new Gson();
     private static final String FILENAME = "src/message-history.json1";
+    private static ArrayList<ChatThread> chatThreads;
 
     private String username;
     private ArrayList<Packet> pastMessages;

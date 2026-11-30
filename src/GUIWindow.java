@@ -9,14 +9,14 @@ public class GUIWindow extends JFrame{
     //Windows
     private LoginPanel loginPanel = new LoginPanel(this);
     private ChatPanel chatPanel = new ChatPanel(this);
-    private ThreadsPanel threadsPanel = new ThreadsPanel(this);
+    private ThreadPanel threadPanel = new ThreadPanel(this);
 
     public GUIWindow(Operator operator) {
         this.operator = operator;
 
         container.add(loginPanel, "login");
         container.add(chatPanel, "chat");
-        container.add(threadsPanel, "threads");
+        container.add(threadPanel, "thread");
 
         add(container);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -30,6 +30,9 @@ public class GUIWindow extends JFrame{
         switch (name) {
             case ("chat"):
                 chatPanel.refresh();
+                break;
+            case ("thread"):
+                threadPanel.refresh();
                 break;
         }
     }

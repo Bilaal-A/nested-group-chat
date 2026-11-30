@@ -24,7 +24,7 @@ public class ChatPanel extends JPanel {
         JButton threadsButton = new JButton("View Threads");
 
         threadsButton.addActionListener(e -> {
-            window.showPage("threads");
+            window.showPage("thread");
         });
 
         sendButton.addActionListener(e -> {
